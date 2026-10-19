@@ -1,0 +1,13 @@
+{
+  "itemGroup.simplecommands": "Example Mod Tab",
+  "block.simplecommands.example_block": "Example Block",
+  "item.simplecommands.example_item": "Example Item",
+
+  "simplecommands.configuration.title": "Simple Commands Configs",
+  "simplecommands.configuration.section.simplecommands.common.toml": "Simple Commands Configs",
+  "simplecommands.configuration.section.simplecommands.common.toml.title": "Simple Commands Configs",
+  "simplecommands.configuration.items": "Item List",
+  "simplecommands.configuration.logDirtBlock": "Log Dirt Block",
+  "simplecommands.configuration.magicNumberIntroduction": "Magic Number Text",
+  "simplecommands.configuration.magicNumber": "Magic Number"
+}
