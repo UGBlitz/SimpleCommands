@@ -1,5 +1,7 @@
 package com.ugblitz.simplecommands;
 
+import com.ugblitz.simplecommands.config.CommandConfig;
+import com.ugblitz.simplecommands.config.HomeConfig;
 import net.neoforged.fml.loading.FMLPaths;
 import org.slf4j.Logger;
 
@@ -40,6 +42,8 @@ public class SimpleCommands {
     // Directly reference a slf4j logger
     public static final Logger LOGGER = LogUtils.getLogger();
     public static final Path ROOT = FMLPaths.GAMEDIR.get();
+    public static final Path CONFIG_DIR = FMLPaths.CONFIGDIR.get().resolve("simplecommands");
+    public static final Path DATA_DIR = ROOT.resolve("simplecommands");
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
@@ -47,17 +51,11 @@ public class SimpleCommands {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(this);
-
-        // Register the item to a creative tab
-        modEventBus.addListener(this::addCreative);
-
+        HomeConfig.loadOrCreate();
+        CommandConfig.loadOrCreate();
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
-
-    }
-
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
 
     }
 
