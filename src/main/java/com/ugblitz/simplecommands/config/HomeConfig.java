@@ -1,3 +1,6 @@
+/**
+ * Java Class File to load and manage config for home command set
+ */
 package com.ugblitz.simplecommands.config;
 
 import com.google.gson.Gson;
