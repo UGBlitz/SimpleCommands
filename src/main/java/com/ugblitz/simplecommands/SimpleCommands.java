@@ -1,5 +1,6 @@
 package com.ugblitz.simplecommands;
 
+import net.neoforged.fml.loading.FMLPaths;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -29,6 +30,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.nio.file.Path;
+
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(SimpleCommands.MOD_ID)
 public class SimpleCommands {
@@ -36,6 +39,7 @@ public class SimpleCommands {
     public static final String MOD_ID = "simplecommands";
     // Directly reference a slf4j logger
     public static final Logger LOGGER = LogUtils.getLogger();
+    public static final Path ROOT = FMLPaths.GAMEDIR.get();
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
@@ -47,8 +51,6 @@ public class SimpleCommands {
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
-        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
-        modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
