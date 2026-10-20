@@ -25,6 +25,10 @@ public class DelHomeCommand {
                         .executes(
                             context -> {
                                 String homeName = StringArgumentType.getString(context, "home");
+                                if (!homeName.matches("[A-Za-z0-9_]+")) {
+                                    context.getSource().sendFailure(Component.literal("Home name can only contain letters, numbers, and underscores."));
+                                    return 0;
+                                }
                                 context.getSource().sendSuccess(() -> Component.literal("delhome"+" "+homeName),false);
                                 return Command.SINGLE_SUCCESS;
                             }

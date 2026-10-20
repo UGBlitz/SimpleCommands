@@ -2,6 +2,7 @@ package com.ugblitz.simplecommands.command;
 
 import com.ugblitz.simplecommands.command.home.DelHomeCommand;
 import com.ugblitz.simplecommands.command.home.HomeCommand;
+import com.ugblitz.simplecommands.command.home.HomesCommand;
 import com.ugblitz.simplecommands.command.home.SetHomeCommand;
 import com.ugblitz.simplecommands.config.CommandConfig;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -19,7 +20,7 @@ public class ModCommands {
             DelHomeCommand.register(event.getDispatcher());
             SetHomeCommand.register(event.getDispatcher());
             HomeCommand.register(event.getDispatcher());
-            SetHomeCommand.register(event.getDispatcher());
+            HomesCommand.register(event.getDispatcher());
         }
     }
 }
