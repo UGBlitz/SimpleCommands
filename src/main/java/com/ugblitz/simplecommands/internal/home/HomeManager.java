@@ -13,12 +13,19 @@ public class HomeManager {
     private static final Path home_data_dir = SimpleCommands.DATA_DIR.resolve("home");
     // add get delete
 
-    public static int addHome(String uuid, Home home, String home_name) {
+    public static int addHome(String uuid, Home home, String home_name, int home_limit) {
         Path home_save_file = home_data_dir.resolve(uuid+".json");
         JsonObject home_save_data = loadHomeSaveData(uuid);
-        if (doesHomeExist(home_save_data, home_name)) {
-            return 1;
+        if (home_limit != -1){
+            if (home_save_data.size() >= home_limit) {
+                return 1;
+            }
         }
+
+        if (doesHomeExist(home_save_data, home_name)) {
+            return 2;
+        }
+
         JsonObject home_data = new JsonObject();
         home_data.addProperty("x", home.x);
         home_data.addProperty("y", home.y);

@@ -37,6 +37,10 @@ public class SetHomeCommand {
                                 try {
                                     ServerPlayer player = context.getSource().getPlayerOrException();
                                     String uuid = player.getStringUUID();
+                                    int home_limit = HomeConfig.player_home_limit;
+                                    if (player.permissions().hasPermission(Permissions.COMMANDS_MODERATOR)) {
+                                        home_limit = HomeConfig.operator_home_limit;
+                                    }
                                     double x = player.getX();
                                     double y = player.getY();
                                     double z = player.getZ();
@@ -46,8 +50,11 @@ public class SetHomeCommand {
                                         return 0;
                                     }
                                     Home home = new Home(x, y, z, dimension);
-                                    int result = HomeManager.addHome(uuid, home, home_name);
+                                    int result = HomeManager.addHome(uuid, home, home_name, home_limit);
                                     if (result == 1) {
+                                        context.getSource().sendFailure(Component.literal("You have reached or somehow exceeded the max number of homes. Try Deleting a few and try again."));
+                                        return 0;
+                                    } else if (result == 2) {
                                         context.getSource().sendFailure(Component.literal("A home with that name already exists."));
                                         return 0;
                                     }
