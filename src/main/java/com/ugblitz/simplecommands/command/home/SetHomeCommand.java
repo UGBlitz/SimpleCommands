@@ -9,9 +9,13 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.ugblitz.simplecommands.SimpleCommands;
 import com.ugblitz.simplecommands.config.CommandConfig;
+import com.ugblitz.simplecommands.config.HomeConfig;
+import com.ugblitz.simplecommands.internal.home.Home;
+import com.ugblitz.simplecommands.internal.home.HomeManager;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 
 public class SetHomeCommand {
@@ -24,12 +28,35 @@ public class SetHomeCommand {
                     Commands.argument("home", StringArgumentType.word())
                         .executes(
                             context -> {
-                                String homeName = StringArgumentType.getString(context, "home");
-                                if (!homeName.matches("[A-Za-z0-9_]+")) {
+                                String home_name = StringArgumentType.getString(context, "home");
+                                if (!home_name.matches("[A-Za-z0-9_]+")) {
                                     context.getSource().sendFailure(Component.literal("Home name can only contain letters, numbers, and underscores."));
                                     return 0;
                                 }
-                                context.getSource().sendSuccess(() -> Component.literal("sethome"+" "+homeName),false);
+
+                                try {
+                                    ServerPlayer player = context.getSource().getPlayerOrException();
+                                    String uuid = player.getStringUUID();
+                                    double x = player.getX();
+                                    double y = player.getY();
+                                    double z = player.getZ();
+                                    String dimension = player.level().dimension().identifier().toString();
+                                    if (!HomeConfig.allowed_dimensions.contains(dimension)){
+                                        context.getSource().sendFailure(Component.literal("Home cannot be created in this dimension."));
+                                        return 0;
+                                    }
+                                    Home home = new Home(x, y, z, dimension);
+                                    int result = HomeManager.addHome(uuid, home, home_name);
+                                    if (result == 1) {
+                                        context.getSource().sendFailure(Component.literal("A home with that name already exists."));
+                                        return 0;
+                                    }
+                                } catch (Exception e) {
+                                    context.getSource().sendFailure(Component.literal("Unknown Error."));
+                                    SimpleCommands.LOGGER.error("Failed to set home.", e);
+                                    return 0;
+                                }
+                                context.getSource().sendSuccess(() -> Component.literal("Home "+home_name+" saved successfully"),false);
                                 return Command.SINGLE_SUCCESS;
                             }
                         )

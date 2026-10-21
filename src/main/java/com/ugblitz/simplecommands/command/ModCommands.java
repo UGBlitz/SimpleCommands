@@ -14,8 +14,6 @@ public class ModCommands {
 
     @SubscribeEvent
     public static void registerCommands(RegisterCommandsEvent event) {
-        HelloCommand.register(event.getDispatcher());
-        ByeCommand.register(event.getDispatcher());
         if (CommandConfig.home_command_enabled) {
             DelHomeCommand.register(event.getDispatcher());
             SetHomeCommand.register(event.getDispatcher());

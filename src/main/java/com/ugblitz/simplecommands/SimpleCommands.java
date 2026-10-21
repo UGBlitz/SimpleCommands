@@ -2,6 +2,7 @@ package com.ugblitz.simplecommands;
 
 import com.ugblitz.simplecommands.config.CommandConfig;
 import com.ugblitz.simplecommands.config.HomeConfig;
+import com.ugblitz.simplecommands.internal.home.HomeManager;
 import net.neoforged.fml.loading.FMLPaths;
 import org.slf4j.Logger;
 
