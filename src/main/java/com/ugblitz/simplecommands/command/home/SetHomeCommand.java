@@ -59,7 +59,7 @@ public class SetHomeCommand {
                                         return 0;
                                     }
                                 } catch (Exception e) {
-                                    context.getSource().sendFailure(Component.literal("Unknown Error."));
+                                    context.getSource().sendFailure(Component.literal("Unknown Error. Was this ran by a non-player?"));
                                     SimpleCommands.LOGGER.error("Failed to set home.", e);
                                     return 0;
                                 }

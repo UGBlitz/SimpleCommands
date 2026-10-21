@@ -69,7 +69,7 @@ public class HomeManager {
         return home_save_data.has(home);
     }
 
-    private static JsonObject loadHomeSaveData(String uuid) {
+    public static JsonObject loadHomeSaveData(String uuid) {
         Path home_save_file = home_data_dir.resolve(uuid+".json");
         try {
             Files.createDirectories(home_data_dir);
