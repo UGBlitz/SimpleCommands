@@ -1,6 +1,3 @@
-/**
- * Java Class File to load and manage command config file
- */
 package com.ugblitz.simplecommands.config;
 
 import com.google.gson.Gson;
@@ -30,7 +27,6 @@ public class CommandConfig {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-
         } else {
             try {
                 Files.createDirectories(command_config_file.getParent());
@@ -42,7 +38,6 @@ public class CommandConfig {
                 throw new RuntimeException(e);
             }
         }
-
         SimpleCommands.LOGGER.debug("{}",home_command_enabled);
         SimpleCommands.LOGGER.debug("{}",home_command_permission);
     }

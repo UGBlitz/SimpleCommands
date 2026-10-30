@@ -1,12 +1,9 @@
-/**
- * Java Class File for Minecraft command /delhome
- * Used to delete a home for a specific uuid
- */
 package com.ugblitz.simplecommands.command.home;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.ugblitz.simplecommands.SimpleCommands;
 import com.ugblitz.simplecommands.config.CommandConfig;
 import com.ugblitz.simplecommands.internal.home.HomeManager;
@@ -31,7 +28,6 @@ public class DelHomeCommand {
                                     context.getSource().sendFailure(Component.literal("Home name can only contain letters, numbers, and underscores."));
                                     return 0;
                                 }
-
                                 try {
                                     ServerPlayer player = context.getSource().getPlayerOrException();
                                     String uuid = player.getStringUUID();
@@ -40,12 +36,11 @@ public class DelHomeCommand {
                                         context.getSource().sendFailure(Component.literal("No home exists with that name."));
                                         return 0;
                                     }
-                                } catch (Exception e) {
-                                    context.getSource().sendFailure(Component.literal("Unknown Error. Was this ran by a non-player?"));
-                                    SimpleCommands.LOGGER.error("Failed to delete home.", e);
+                                } catch (CommandSyntaxException e) {
+                                    context.getSource().sendFailure(Component.literal("Cannot execute this command as a non player."));
+                                    SimpleCommands.LOGGER.error("Failed to get homes. Command was run by a non player", e);
                                     return 0;
                                 }
-
                                 context.getSource().sendSuccess(() -> Component.literal("Home "+home_name+" successfully deleted."),false);
                                 return Command.SINGLE_SUCCESS;
                             }

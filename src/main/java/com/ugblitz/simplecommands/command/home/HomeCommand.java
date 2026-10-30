@@ -1,12 +1,9 @@
-/**
- * Java Class File for Minecraft command /home
- * Used to teleport a player to their desired home
- */
 package com.ugblitz.simplecommands.command.home;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.ugblitz.simplecommands.SimpleCommands;
 import com.ugblitz.simplecommands.config.CommandConfig;
 import com.ugblitz.simplecommands.config.HomeConfig;
@@ -51,31 +48,28 @@ public class HomeCommand {
                                         context.getSource().sendFailure(Component.literal("No home exists with that name."));
                                         return 0;
                                     }
-
                                     if (!HomeConfig.allowed_dimensions.contains(dimension)){
                                         context.getSource().sendFailure(Component.literal("Home cannot be accessed in the target dimension."));
                                         return 0;
                                     }
-
+                                    //noinspection resource
                                     MinecraftServer server = player.level().getServer();
                                     Identifier location = Identifier.parse(dimension);
                                     ResourceKey<Level> dimensionKey = ResourceKey.create(Registries.DIMENSION, location);
                                     ServerLevel destination_level = server.getLevel(dimensionKey);
-
                                     if (destination_level == null) {
                                         context.getSource().sendFailure(Component.literal("Dimension doesn't exist. Was it removed?"));
                                         SimpleCommands.LOGGER.warn("Requested dimension {} doesn't exist.", dimension);
                                         return 0;
                                     }
-
                                     boolean success = player.teleportTo(destination_level, home.x, home.y, home.z, Set.of(), player.getYRot(), player.getXRot(), true);
                                     if (!success) {
                                         context.getSource().sendFailure(Component.literal("Failed to teleport to home."));
                                         return 0;
                                     }
-                                } catch (Exception e) {
-                                    context.getSource().sendFailure(Component.literal("Unknown Error. Was this ran by a non-player?"));
-                                    SimpleCommands.LOGGER.error("Failed to teleport to home.", e);
+                                } catch (CommandSyntaxException e) {
+                                    context.getSource().sendFailure(Component.literal("Cannot execute this command as a non player."));
+                                    SimpleCommands.LOGGER.error("Failed to get homes. Command was run by a non player", e);
                                     return 0;
                                 }
                                 context.getSource().sendSuccess(() -> Component.literal("Successfully teleported to home "+home_name),false);

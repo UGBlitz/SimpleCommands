@@ -1,6 +1,3 @@
-/**
- * Java Class File to load and manage config for home command set
- */
 package com.ugblitz.simplecommands.config;
 
 import com.google.gson.Gson;
@@ -37,7 +34,6 @@ public class HomeConfig {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-
         } else {
             try {
                 Files.createDirectories(home_config_file.getParent());
@@ -50,7 +46,6 @@ public class HomeConfig {
                 throw new RuntimeException(e);
             }
         }
-
         SimpleCommands.LOGGER.debug("{}",operator_home_limit);
         SimpleCommands.LOGGER.debug("{}",player_home_limit);
         SimpleCommands.LOGGER.debug("{}",allowed_dimensions);

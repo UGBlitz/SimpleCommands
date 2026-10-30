@@ -1,12 +1,9 @@
-/**
- * Java Class File for Minecraft command /sethome
- * Used to set a home for a specific uuid
- */
 package com.ugblitz.simplecommands.command.home;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.ugblitz.simplecommands.SimpleCommands;
 import com.ugblitz.simplecommands.config.CommandConfig;
 import com.ugblitz.simplecommands.config.HomeConfig;
@@ -33,7 +30,6 @@ public class SetHomeCommand {
                                     context.getSource().sendFailure(Component.literal("Home name can only contain letters, numbers, and underscores."));
                                     return 0;
                                 }
-
                                 try {
                                     ServerPlayer player = context.getSource().getPlayerOrException();
                                     String uuid = player.getStringUUID();
@@ -44,6 +40,7 @@ public class SetHomeCommand {
                                     double x = player.getX();
                                     double y = player.getY();
                                     double z = player.getZ();
+                                    //noinspection resource
                                     String dimension = player.level().dimension().identifier().toString();
                                     if (!HomeConfig.allowed_dimensions.contains(dimension)){
                                         context.getSource().sendFailure(Component.literal("Home cannot be created in this dimension."));
@@ -58,9 +55,9 @@ public class SetHomeCommand {
                                         context.getSource().sendFailure(Component.literal("A home with that name already exists."));
                                         return 0;
                                     }
-                                } catch (Exception e) {
-                                    context.getSource().sendFailure(Component.literal("Unknown Error. Was this ran by a non-player?"));
-                                    SimpleCommands.LOGGER.error("Failed to set home.", e);
+                                } catch (CommandSyntaxException e) {
+                                    context.getSource().sendFailure(Component.literal("Cannot execute this command as a non player."));
+                                    SimpleCommands.LOGGER.error("Failed to get homes. Command was run by a non player", e);
                                     return 0;
                                 }
                                 context.getSource().sendSuccess(() -> Component.literal("Home "+home_name+" saved successfully"),false);

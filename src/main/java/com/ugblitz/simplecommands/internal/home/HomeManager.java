@@ -11,7 +11,6 @@ import java.nio.file.Path;
 
 public class HomeManager {
     private static final Path home_data_dir = SimpleCommands.DATA_DIR.resolve("home");
-    // add get delete
 
     public static int addHome(String uuid, Home home, String home_name, int home_limit) {
         Path home_save_file = home_data_dir.resolve(uuid+".json");
@@ -21,11 +20,9 @@ public class HomeManager {
                 return 1;
             }
         }
-
         if (doesHomeExist(home_save_data, home_name)) {
             return 2;
         }
-
         JsonObject home_data = new JsonObject();
         home_data.addProperty("x", home.x);
         home_data.addProperty("y", home.y);
@@ -62,7 +59,6 @@ public class HomeManager {
             throw new RuntimeException(e);
         }
         return 0;
-
     }
 
     private static boolean doesHomeExist(JsonObject home_save_data, String home) {
@@ -73,11 +69,9 @@ public class HomeManager {
         Path home_save_file = home_data_dir.resolve(uuid+".json");
         try {
             Files.createDirectories(home_data_dir);
-
             if (Files.notExists(home_save_file)) {
                 Files.writeString(home_save_file, "{}");
             }
-
             try (Reader reader = Files.newBufferedReader(home_save_file)) {
                 return JsonParser.parseReader(reader).getAsJsonObject();
             }

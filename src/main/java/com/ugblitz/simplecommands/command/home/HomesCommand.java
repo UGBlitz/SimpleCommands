@@ -1,12 +1,9 @@
-/**
- * Java Class File for Minecraft command /homes
- * Used to show all homes of a specific uuid
- */
 package com.ugblitz.simplecommands.command.home;
 
 import com.google.gson.JsonObject;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.ugblitz.simplecommands.SimpleCommands;
 import com.ugblitz.simplecommands.config.CommandConfig;
 import com.ugblitz.simplecommands.internal.home.HomeManager;
@@ -49,9 +46,9 @@ public class HomesCommand {
                                     false
                                 );
                             }
-                        } catch (Exception e) {
-                            context.getSource().sendFailure(Component.literal("Unknown Error. Was this ran by a non-player?"));
-                            SimpleCommands.LOGGER.error("Failed to get homes.", e);
+                        } catch (CommandSyntaxException e) {
+                            context.getSource().sendFailure(Component.literal("Cannot execute this command as a non player."));
+                            SimpleCommands.LOGGER.error("Failed to get homes. Command was run by a non player", e);
                             return 0;
                         }
                         context.getSource().sendSuccess(() -> Component.literal("Successfully fetched homes"),false);
